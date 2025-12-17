@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polímeros de Condensação</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0b132b, #1c2541, #3a506b);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* CARD */
+.card {
+  width: 350px;
+  height: 560px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+}
+
+/* MOLÉCULAS CAINDO */
+.falling {
+  position: absolute;
+  top: -50px;
+  animation: fall linear infinite;
+  opacity: 0.7;
+}
+
+.atom {
+  width: 10px;
+  height: 10px;
+  background: #00ffd5;
+  border-radius: 50%;
+  position: absolute;
+  box-shadow: 0 0 10px #00ffd5;
+}
+
+.bond {
+  width: 2px;
+  background: rgba(0,255,213,0.7);
+  position: absolute;
+  transform-origin: top;
+}
+
+@keyframes fall {
+  from { transform: translateY(-60px) rotate(0deg); }
+  to { transform: translateY(750px) rotate(360deg); }
+}
+
+/* SLIDES */
+.slides {
+  flex: 1;
+  display: flex;
+  overflow-x: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+.slide {
+  min-width: 350px;
+  padding: 28px 28px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  scroll-snap-align: start;
+}
+
+.slide h2 {
+  font-size: 23px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.slide p, .slide li {
+  font-size: 14.8px;
+  line-height: 1.5;
+}
+
+/* ELEMENTO FLUTUANTE */
+.float {
+  font-size: 44px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* CORES */
+.slide-1 { background: #d9f9f1; color: #004d40; }
+.slide-2 { background: #e3f2fd; color: #0d47a1; }
+.slide-3 { background: #ede7f6; color: #311b92; }
+.slide-4 { background: #fff3e0; color: #e65100; }
+.slide-5 { background: #fce4ec; color: #880e4f; }
+.slide-6 { background: #e8f5e9; color: #1b5e20; }
+.slide-7 { background: #e0f2f1; color: #004d40; }
+.slide-8 { background: #f3e5f5; color: #4a148c; }
+.slide-9 { background: #e1f5fe; color: #01579b; }
+
+/* BOTÕES */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px;
+  background: #f5f7fa;
+}
+
+button {
+  background: none;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+.footer {
+  background: #e4e7eb;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* MOBILE */
+@media (max-width: 400px) {
+  .card { width: 92%; }
+}
+
+/* NOTEBOOK */
+@media (min-width: 768px) {
+  .card {
+    width: 420px;
+    height: 620px;
+  }
+
+  .slide {
+    min-width: 420px;
+    padding: 40px;
+  }
+
+  .slide h2 { font-size: 26px; }
+  .slide p, .slide li { font-size: 16px; }
+  .float { font-size: 54px; }
+}
+
+/* DESKTOP */
+@media (min-width: 1200px) {
+  .card {
+    width: 480px;
+    height: 650px;
+  }
+
+  .slide {
+    min-width: 480px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<14;i++){
+  const m=document.createElement("div");
+  m.className="falling";
+  m.style.left=Math.random()*100+"vw";
+  m.style.animationDuration=6+Math.random()*6+"s";
+  m.innerHTML=`
+    <div class="atom" style="top:0;left:10px"></div>
+    <div class="atom" style="top:20px;left:0"></div>
+    <div class="atom" style="top:20px;left:20px"></div>
+    <div class="bond" style="top:10px;left:15px;height:20px;transform:rotate(210deg)"></div>
+    <div class="bond" style="top:10px;left:15px;height:20px;transform:rotate(-30deg)"></div>
+  `;
+  document.body.appendChild(m);
+}
+</script>
+
+<div class="card">
+
+<div class="slides" id="slides">
+
+<section class="slide slide-1">
+  <div class="float">📘</div>
+  <h2>Polímeros de Condensação</h2>
+  <p><strong>Grupo:</strong><br>
+  Jennife Mary<br>
+  Ana Clara Alves<br>
+  Maria Luiza da Costa<br>
+  Ítalo Villar</p>
+</section>
+
+<section class="slide slide-2">
+  <div class="float">⚛️</div>
+  <h2>O que são?</h2>
+  <p>São polímeros formados por reações entre monômeros bifuncionais ou trifuncionais,
+  com liberação de pequenas moléculas como H₂O, HCl ou CH₃OH.</p>
+</section>
+
+<section class="slide slide-3">
+  <div class="float">🔗</div>
+  <h2>Mecanismo</h2>
+  <p>A polimerização ocorre por etapas, sem crescimento em cadeia,
+  de forma lenta e sequencial.</p>
+</section>
+
+<section class="slide slide-4">
+  <div class="float">🧪</div>
+  <h2>Monômeros</h2>
+  <p>Possuem funções reativas como –OH, –COOH e –NH₂,
+  permitindo a ligação entre as unidades.</p>
+</section>
+
+<section class="slide slide-5">
+  <div class="float">📐</div>
+  <h2>Crescimento</h2>
+  <p>As moléculas reagem gradualmente, formando cadeias longas
+  ao longo do tempo.</p>
+</section>
+
+<section class="slide slide-6">
+  <div class="float">🧴</div>
+  <h2>Poliéster (PET)</h2>
+  <p>Usado em garrafas, fibras têxteis e embalagens.
+  Possui alta resistência e possibilidade de reciclagem.</p>
+</section>
+
+<section class="slide slide-7">
+  <div class="float">🧵</div>
+  <h2>Poliamidas (Nylon)</h2>
+  <p>Aplicadas em cordas, roupas e peças mecânicas,
+  com alta resistência térmica e mecânica.</p>
+</section>
+
+<section class="slide slide-8">
+  <div class="float">⚠️</div>
+  <h2>Impactos</h2>
+  <p>Degradação lenta, formação de microplásticos
+  e alto consumo de petróleo.</p>
+</section>
+
+<section class="slide slide-9">
+  <div class="float">♻️</div>
+  <h2>Soluções</h2>
+  <p>Reciclagem mecânica e química, uso de biopolímeros
+  e desenvolvimento sustentável.</p>
+</section>
+
+</div>
+
+<div class="buttons">
+  <button id="prev">⬅️</button>
+  <button id="next">➡️</button>
+</div>
+
+<div class="footer">
+  3º B Informática • Professora: Celeste
+</div>
+
+</div>
+
+<script>
+const slides=document.getElementById("slides");
+let index=0;
+function go(i){
+  if(i<0)i=slides.children.length-1;
+  if(i>=slides.children.length)i=0;
+  index=i;
+  slides.scrollTo({left:i*slides.clientWidth,behavior:"smooth"});
+}
+document.getElementById("prev").onclick=()=>go(index-1);
+document.getElementById("next").onclick=()=>go(index+1);
+</script>
+
+</body>
+</html>
